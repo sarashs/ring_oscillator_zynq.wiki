@@ -4,7 +4,7 @@ This document provides complete description of various aspects of this design fo
   - Ring Oscillator (RO) IP
   - Bias Temperature Instability sensor (BTI) IP
   - Heater IP 
-- Software and examples:
+- [Software and examples](https://github.com/sarashs/ring_oscillator_zynq/wiki/Software-and-examples)
   - TestChip class
   - Measurement and sampling
   - Heating and temperature control
