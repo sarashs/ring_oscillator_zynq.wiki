@@ -11,3 +11,5 @@ This document provides complete description of various aspects of this design fo
 - Utility codes
 
 Users who just want to embed this design on a chip and use it can skip to software and examples and start their experiments and measurements. Others (I assume most) who want to alter the design should read through the next pages.
+
+This design uses [PYNQ](http://www.pynq.io/) platform and resources. Consult their [documentation](https://pynq.readthedocs.io/) before going any further. As per their most recent documentation, you will need a **bitstream file** `.bit` and a **hardware handout file** `.hwh` both of which are given in our repo `RO.bit/.hwh`
