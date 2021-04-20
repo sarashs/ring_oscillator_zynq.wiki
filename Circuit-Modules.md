@@ -1,4 +1,4 @@
-# Over View
+# Overview
 
 The following image shows the block design of the TestChip which consists of ROs, BTI sensors, heater and XADC temperature sensor. All of these are connected to the PS through AXI-Lite peripheral interface.  
 
@@ -64,36 +64,7 @@ A. Amouri, J. Hepp and M. Tahoori, "Built-In Self-Heating Thermal Testing of FPG
 ```
 My circuit is controlled through an AXI-Lite IP which can support upto 2400 self heating elements. I also use LUT6s with 5 feedback-inputs and one control signal as per the following image:
 ![alt text](https://github.com/sarashs/ring_oscillator_zynq/blob/main/images/SHE.JPG?raw=true)
+The SHE placement is like the following image where the red areas are the SHEs while the blue areas are empty and reserved for RO/BTI sensors.
+![alt text](https://github.com/sarashs/ring_oscillator_zynq/blob/main/images/heater_placement.JPG?raw=true)
 
-You can follow the pynq documentation on how to get this into your PYNQ board as an overlay. You will need the .hwh and .bit files (provided for this particular design.)
-
-You can then instantiate the design and read the frequency output in a jupyter notebook (on Zynq PS) using the following lines:
-
-```python:
-plt.hist(data_points,70)
-
-fig = plt.figure()
-plt.plot([i/1000 for i in data_points])
-plt.ylabel('MHz')
-plt.xlabel('Sample Number')
-```
-
-### Python scripts
-
-There are some python scripts that help with the developmening of experiments etc. They are located in **python_scripts/* folder. In particular there is a script and a few examples for RO constrainst (such that the inverters are placed in the same column or ring oscillators are places on the same slices.)
-
-
-
-
-
-
-Then I ran the following code snippet which turns the heaters on from the 2000th step to the 7000th step:
-
-```python
-sensor_4 = []
-for i in range(10000):
-    if i > 2000 and i < 7000:
-        ol.AXI4_heater_0.write(0x00,0x000003FF)
-    sensor_4.append(ol.Frequency_counter_AX_0.read(0x0C))
-    sleep(0.1)
-```
+The heater elements are bunched into up to 64 groups where a control signal is used per group to turn them `on` or `off`. The elements within a groups are uniformly distributed in the colored region above. This guarantees that each group injects heat into the system uniformly and allows us to control the temperature of the colored region via software. The control signals come from the PS through the first two AXI-Lite slave registers where each bit controls one group (up to 64 groups).
