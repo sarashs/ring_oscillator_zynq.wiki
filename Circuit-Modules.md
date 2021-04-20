@@ -1,9 +1,16 @@
+# Over View
+
+The following image shows the block design of the TestChip which consists of ROs, BTI sensors, heater and XADC temperature sensor. All of these are connected to the PS through AXI-Lite peripheral interface.  
+
+![alt text](https://github.com/sarashs/ring_oscillator_zynq/blob/main/images/block_design.JPG?raw=true)
+
+
 ## Ring Oscillator 
 
 ## How to use the simple ring Oscillator circuit
 
 Just run the simple_ro.tcl and it should work. If not then just make the project from scratch using the given sources, constraints and the AXI frequency counter IP. The block diagram should look like this:
-![alt text](https://github.com/sarashs/ring_oscillator_zynq/blob/main/images/block_design.JPG?raw=true)
+
 
 You can then modify the above to suit your needs. 
 
