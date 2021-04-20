@@ -1,9 +1,10 @@
 #Software overview
 You should follow the pynq documentation on how to set up your PYNQ and interact with overlays to make sense of the following. You will also need the .hwh and .bit files (provided for our particular design.)
 
-We interact with our PL through our ```python class TestChip(Overlay):``` class which makes the user's life easier. We have functions to read the ROs:
+We interact with our PL through our ```python 
+class TestChip(Overlay):``` class which makes the user's life easier. We have functions to read the ROs:
 
-```python:
+```python
 def read_RO(self, RO_list):
    """Reads the frequency of selected ROs
    Parameters:
