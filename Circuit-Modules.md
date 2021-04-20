@@ -27,7 +27,7 @@ Instantiating ROs will result in combinational loop errors which you can address
 ```html
 set_property ALLOW_COMBINATORIAL_LOOPS true [get_nets {design_1_i/Ring_Oscillator/inst/w[0]}] 
 ```
-where you replace w[0] with the net that is causing the error in your case. I have some python scripts that help with that in the utils section.
+where you replace w[0] with the net that is causing the error in your case. I have some python scripts that help with that in the [utility](https://github.com/sarashs/ring_oscillator_zynq/wiki/Utility-Code) section.
 
 ### Notes on frequency counter
 
