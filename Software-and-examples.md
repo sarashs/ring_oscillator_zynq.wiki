@@ -1,14 +1,25 @@
-You can follow the pynq documentation on how to get this into your PYNQ board as an overlay. You will need the .hwh and .bit files (provided for this particular design.)
+#Software overview
+You should follow the pynq documentation on how to set up your PYNQ and interact with overlays to make sense of the following. You will also need the .hwh and .bit files (provided for our particular design.)
 
-You can then instantiate the design and read the frequency output in a jupyter notebook (on Zynq PS) using the following lines:
+We interact with our PL through our ```python class TestChip(Overlay):``` class which makes the user's life easier. We have functions to read the ROs:
 
 ```python:
-plt.hist(data_points,70)
+def read_RO(self, RO_list):
+   """Reads the frequency of selected ROs
+   Parameters:
+   RO_list (list of int): list of ROs whose values we read
 
-fig = plt.figure()
-plt.plot([i/1000 for i in data_points])
-plt.ylabel('MHz')
-plt.xlabel('Sample Number')
+   Returns: freq_list (nparray)
+   """
+   len_ro = len(RO_list)
+   freq_list = np.zeros((len_ro, 1))
+   for i in range(len_ro):
+       assert RO_list[i] <= self.num_oscillators
+       freq_list[i] = self.RO.read(
+                           self.RO_base_address +
+                           RO_list[i] * self.counter_address_increament
+                                   )/1000
+   return freq_list
 ```
 
 ### Python scripts
